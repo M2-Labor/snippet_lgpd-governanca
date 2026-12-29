@@ -1,6 +1,7 @@
 # lgpd-governanca
 
 [![CI](https://github.com/M2-Labor/snippet_lgpd-governanca/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_lgpd-governanca/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests](https://img.shields.io/badge/tests-14%20passed-brightgreen)
 
 Governança de dados e **LGPD**: classificação de PII (CPF, e-mail, telefone),
 anonimização, pseudonimização determinística, política de retenção e log de
