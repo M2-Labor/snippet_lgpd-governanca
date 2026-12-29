@@ -1,0 +1,53 @@
+# lgpd-governanca
+
+[![CI](https://github.com/M2-Labor/snippet_lgpd-governanca/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_lgpd-governanca/actions/workflows/ci.yml)
+
+Governança de dados e **LGPD**: classificação de PII (CPF, e-mail, telefone),
+anonimização, pseudonimização determinística, política de retenção e log de
+auditoria. Stdlib only — zero dependências externas.
+
+## Como rodar
+
+```bash
+python run.py
+```
+
+Testes:
+
+```bash
+python -m pytest -q --cov=governanca --cov-report=term
+```
+
+## O que prova
+
+- **Detecção de PII** em texto livre (CPF formatado/11 dígitos, e-mail, telefone)
+- **Anonimização** com marcadores (`[CPF]`, `[EMAIL]`, `[TELEFONE]`)
+- **Pseudonimização** SHA-256 com sal (determinística, não reversível)
+- **Retenção** por data: descarta registros mais antigos que o limite
+- **Log de auditoria** de consultas/exportações
+- 8 testes offline
+
+## Output real
+
+```text
+$ python run.py
+pii: {'cpf': 1, 'email': 1, 'telefone': 1}
+anonimizado: Cliente [CPF], email [EMAIL], telefone [TELEFONE].
+pseudonimo: 99f9175b97360256
+retencao 90 dias: [{'id': 1, 'data': '2026-12-01'}, {'id': 3, 'data': '2026-12-20'}]
+auditoria: [{'ator': 'sistema', 'acao': 'consulta', 'alvo': 'cliente:1'}, {'ator': 'admin', 'acao': 'exportacao', 'alvo': 'relatorio:chamados'}]
+```
+
+## Limitação
+
+Heurística por regex — não substitui DLP nem inventário de dados. Pseudônimo
+usa SHA-256 sem chave (adequado para amostras; produção exige HMAC/KMS).
+Próximo passo: integrar com log estruturado e política de acesso por papel.
+
+## Estrutura
+
+```text
+governanca.py     # PII, anonimização, retenção e auditoria
+run.py            # demo offline
+test_governanca.py
+```
