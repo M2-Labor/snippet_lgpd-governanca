@@ -45,6 +45,12 @@ retencao 90 dias: [{'id': 1, 'data': '2026-12-01'}, {'id': 3, 'data': '2026-12-2
 auditoria: [{'ator': 'sistema', 'acao': 'consulta', 'alvo': 'cliente:1'}, {'ator': 'admin', 'acao': 'exportacao', 'alvo': 'relatorio:chamados'}]
 ```
 
+## Logs estruturados (proposta 29 absorvida)
+
+`logs.py` emite eventos em **JSON line** com `ts`, `nivel`, `correlation_id` e
+`mensagem` anonimizada por `governanca.anonimizar` — 6 testes offline em
+`test_logs.py`.
+
 ## Limitação
 
 Heurística por regex — não substitui DLP nem inventário de dados. Pseudônimo

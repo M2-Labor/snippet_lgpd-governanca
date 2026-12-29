@@ -66,4 +66,4 @@ jobs:
       - name: Testes
         shell: bash
         run: |
-          "$PY" -m pytest -q --cov=governanca --cov-report=term --cov-fail-under=80
+          "$PY" -m pytest -q --cov=governanca --cov=logs --cov-report=term --cov-fail-under=80

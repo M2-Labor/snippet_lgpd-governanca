@@ -16,6 +16,7 @@ from governanca import (
     filtrar_retencao,
     pseudonimizar,
 )
+from logs import LogEstruturado
 
 
 def main() -> int:
@@ -40,6 +41,9 @@ def main() -> int:
     log.registrar("sistema", "consulta", "cliente:1")
     log.registrar("admin", "exportacao", "relatorio:chamados")
     print("auditoria:", log.eventos())
+
+    estruturado = LogEstruturado(correlation_id="demo-1", relogio=lambda: 0.0)
+    print("log json:", estruturado.emitir("info", "consulta cliente maria@exemplo.com"))
     return 0
 
 
