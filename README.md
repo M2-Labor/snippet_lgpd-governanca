@@ -6,6 +6,13 @@ Governança de dados e **LGPD**: classificação de PII (CPF, e-mail, telefone),
 anonimização, pseudonimização determinística, política de retenção e log de
 auditoria. Stdlib only — zero dependências externas.
 
+## Em 30 segundos
+
+- **Problema:** automações internas manuseiam dados pessoais sem classificação, retenção ou trilha de auditoria.
+- **Decisão:** classificar e anonimizar PII na entrada, pseudonimizar com sal, aplicar política de retenção e registrar ações em log.
+- **Prova:** demo cobrindo CPF/e-mail/telefone + retenção + auditoria; 8 testes offline.
+- **Limitação:** heurística por regex; pseudônimo com SHA-256 sem chave (produção exige HMAC/KMS).
+
 ## Como rodar
 
 ```bash
